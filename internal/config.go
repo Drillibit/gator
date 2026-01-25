@@ -13,21 +13,24 @@ type Config struct {
 	Current_user_name string `json:"current_user_name"`
 }
 
-func Read() (*Config, error) {
-	cfg := &Config{}
-	
+func Read() (Config, error) {	
 	configPath, err := getConfigFilePath()
 	if err != nil {
-		return nil, err
+		return Config{}, err
 	}
-	data, err := os.ReadFile(configPath)
+	file, err := os.Open(configPath)
 	if err != nil {
-		return nil, err
+		return Config{}, err
 	}
 
-	if err := json.Unmarshal(data, cfg); err != nil {
-		return nil, err
+	defer file.Close();
+
+	decoder := json.NewDecoder(file)
+	cfg := Config{}
+	if err := decoder.Decode(&cfg); err != nil {
+		return Config{}, err
 	}
+
 	return cfg, nil
 }
 

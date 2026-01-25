@@ -7,7 +7,7 @@ import (
 	"testing"
 )
 
-func writeTestConfig(t *testing.T, homeDir string, cfg *Config) {
+func writeTestConfig(t *testing.T, homeDir string, cfg Config) {
 	t.Helper()
 
 	data, err := json.Marshal(cfg)
@@ -38,7 +38,7 @@ func TestReadConfig(t *testing.T) {
 	homeDir := t.TempDir()
 	t.Setenv("HOME", homeDir)
 
-	expected := &Config{
+	expected := Config{
 		Db_url:            "postgres://localhost:5432/test",
 		Current_user_name: "alice",
 	}
@@ -93,7 +93,7 @@ func TestSetUserUpdatesConfig(t *testing.T) {
 	homeDir := t.TempDir()
 	t.Setenv("HOME", homeDir)
 
-	cfg := &Config{
+	cfg := Config{
 		Db_url:            "postgres://localhost:5432/test",
 		Current_user_name: "before",
 	}

@@ -1,7 +1,5 @@
 package main
 
-import "github.com/drillibit/gatorconfig/internal"
-
 type command struct {
 	name string
 	arguments []string
@@ -9,10 +7,6 @@ type command struct {
 
 type commands struct {
 	commands map[string]func(*State, command) error
-}
-
-type State struct {
-	config *internal.Config
 }
 
 func (c *commands) run(s *State, cmd command) error {
