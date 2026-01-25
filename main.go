@@ -47,6 +47,7 @@ func main() {
 	c.register("login", handlerLogin)
 	c.register("register", handlerRegister)
 	c.register("reset", handlerReset)
+	c.register("users", handlerUsers)
 	
 	if len(os.Args) < 2 {
 		log.Fatalf("command is required")
