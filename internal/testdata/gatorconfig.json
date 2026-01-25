@@ -1,4 +1,0 @@
-{
-  "db_url": "postgres://localhost:5432/test",
-  "current_user_name": "fixture-user"
-}

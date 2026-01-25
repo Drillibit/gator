@@ -1,6 +1,10 @@
 package main
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
+
 
 func handlerLogin(state *State, cmd command) error {
 	if len(cmd.arguments) != 1 {
@@ -8,9 +12,13 @@ func handlerLogin(state *State, cmd command) error {
 	}
 	username := cmd.arguments[0]
 
-	if err := state.config.SetUser(username); err != nil {
+	user, err := state.db.GetUser(context.Background(), username)
+	if err != nil {
+		return &ExitError{Username: username}
+	}
+	if err := state.config.SetUser(user.Name); err != nil {
 		return err
 	}
-	fmt.Printf("User has been set %s\n", username)
+	fmt.Printf("User has been set %s\n", user.Name)
 	return nil
 }

@@ -1,0 +1,4 @@
+{
+  "db_url": "postgres://ivanbaranov:@localhost:5432/gator?sslmode=disable",
+  "current_user_name": "fixture-user"
+}
