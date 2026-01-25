@@ -1,7 +1,8 @@
 package main
 
 import (
-	"fmt"
+	"log"
+	"os"
 
 	"github.com/drillibit/gatorconfig/internal"
 )
@@ -11,11 +12,14 @@ const defaultUserName = "Lane"
 func main() {
 	cfg, err := internal.Read()
 	if err != nil {
-		fmt.Printf("Failed to read config: %v", err)
+		log.Fatalf("Failed to read config: %v", err)
 	}
-	if err := internal.SetUser(defaultUserName); err != nil {
-		fmt.Printf("Failed to set user: %v", err)
+	state := State{config: cfg}
+	c := commands{ commands: make(map[string]func(*State, command) error) }
+	c.register("login", handlerLogin)
+
+	args := os.Args[2:]
+	if err := c.run(&state, command{name: "login", arguments: args}); err != nil {
+		log.Fatalf("Failed to run command: %v", err)
 	}
-	fmt.Printf(cfg.Current_user_name)
-	fmt.Printf(cfg.Db_url)
 }

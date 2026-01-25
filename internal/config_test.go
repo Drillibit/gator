@@ -93,12 +93,13 @@ func TestSetUserUpdatesConfig(t *testing.T) {
 	homeDir := t.TempDir()
 	t.Setenv("HOME", homeDir)
 
-	writeTestConfig(t, homeDir, &Config{
+	cfg := &Config{
 		Db_url:            "postgres://localhost:5432/test",
 		Current_user_name: "before",
-	})
+	}
+	writeTestConfig(t, homeDir, cfg)
 
-	if err := SetUser("after"); err != nil {
+	if err := cfg.SetUser("after"); err != nil {
 		t.Fatalf("SetUser() error: %v", err)
 	}
 

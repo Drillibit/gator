@@ -31,11 +31,7 @@ func Read() (*Config, error) {
 	return cfg, nil
 }
 
-func SetUser(userName string) error {
-	cfg, err := Read()
-	if err != nil {
-		return err
-	}
+func (cfg *Config) SetUser(userName string) error {
 	cfg.Current_user_name = userName
 	return write(cfg)
 }
