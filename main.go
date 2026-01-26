@@ -53,6 +53,7 @@ func main() {
 	c.register("feeds", handlerFeeds)
 	c.register("follow", handlerFollow)
 	c.register("following", handlerFollowing)
+	c.register("unfollow", middlewareLoggedIn(handlerUnfollow))
 
 	if len(os.Args) < 2 {
 		log.Fatalf("command is required")

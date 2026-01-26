@@ -15,6 +15,12 @@ func handlerFollowing(state *State, cmd command) error {
 		return err
 	}
 	fmt.Printf("%s following:\n ", user.Name)
+
+	if len(feedFollows) == 0 {
+		fmt.Println("No following")
+		return nil
+	}
+	
 	for _, feedFollow := range feedFollows {
 		fmt.Println(feedFollow.FeedName)
 	}
