@@ -3,13 +3,11 @@ package main
 import (
 	"context"
 	"fmt"
+
+	"github.com/drillibit/gatorconfig/internal/database"
 )
 
-func handlerFollowing(state *State, cmd command) error {
-	user, err := state.db.GetUser(context.Background(), state.config.CurrentUserName)
-	if err != nil {
-		return err
-	}
+func handlerFollowing(state *State, cmd command, user database.User) error {
 	feedFollows, err := state.db.GetFeedFollowsForUser(context.Background(), user.ID)
 	if err != nil {
 		return err
@@ -20,7 +18,7 @@ func handlerFollowing(state *State, cmd command) error {
 		fmt.Println("No following")
 		return nil
 	}
-	
+
 	for _, feedFollow := range feedFollows {
 		fmt.Println(feedFollow.FeedName)
 	}

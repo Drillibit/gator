@@ -9,7 +9,7 @@ import (
 	"github.com/google/uuid"
 )
 
-func handlerFollow(state *State, cmd command) error {
+func handlerFollow(state *State, cmd command, user database.User) error {
 	if len(cmd.arguments) != 1 {
 		return fmt.Errorf("feed ulr is required")
 	}
@@ -19,16 +19,11 @@ func handlerFollow(state *State, cmd command) error {
 		return err
 	}
 
-	currentUser, err := state.db.GetUser(context.Background(), state.config.CurrentUserName)
-	if err != nil {
-		return err
-	}
-
 	feedFollow, err := state.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
 		ID: uuid.New(),
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
-		UserID: currentUser.ID,
+		UserID: user.ID,
 		FeedID: feed.ID,
 	})
 	if err != nil {
