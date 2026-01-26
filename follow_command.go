@@ -19,11 +19,11 @@ func handlerFollow(state *State, cmd command) error {
 		return err
 	}
 
-	currentUser, err := state.db.GetUser(context.Background(), state.config.Current_user_name)
+	currentUser, err := state.db.GetUser(context.Background(), state.config.CurrentUserName)
 	if err != nil {
 		return err
 	}
-	
+
 	feedFollow, err := state.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
 		ID: uuid.New(),
 		CreatedAt: time.Now().UTC(),
@@ -34,6 +34,6 @@ func handlerFollow(state *State, cmd command) error {
 	if err != nil {
 		return err
 	}
-	fmt.Printf("Feed followed: %s by %s\n", feedFollow.FeedName, state.config.Current_user_name)
+	fmt.Printf("Feed followed: %s by %s\n", feedFollow.FeedName, state.config.CurrentUserName)
 	return nil
 }

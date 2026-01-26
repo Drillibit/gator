@@ -40,7 +40,7 @@ func TestReadConfig(t *testing.T) {
 
 	expected := Config{
 		Db_url:            "postgres://localhost:5432/test",
-		Current_user_name: "alice",
+		CurrentUserName: "alice",
 	}
 	writeTestConfig(t, homeDir, expected)
 
@@ -52,8 +52,8 @@ func TestReadConfig(t *testing.T) {
 	if cfg.Db_url != expected.Db_url {
 		t.Fatalf("Db_url mismatch: got %q want %q", cfg.Db_url, expected.Db_url)
 	}
-	if cfg.Current_user_name != expected.Current_user_name {
-		t.Fatalf("Current_user_name mismatch: got %q want %q", cfg.Current_user_name, expected.Current_user_name)
+	if cfg.CurrentUserName != expected.CurrentUserName {
+		t.Fatalf("CurrentUserName mismatch: got %q want %q", cfg.CurrentUserName, expected.CurrentUserName)
 	}
 }
 
@@ -70,8 +70,8 @@ func TestReadConfigFromFixture(t *testing.T) {
 	if cfg.Db_url != "postgres://localhost:5432/test" {
 		t.Fatalf("Db_url mismatch: got %q want %q", cfg.Db_url, "postgres://localhost:5432/test")
 	}
-	if cfg.Current_user_name != "fixture-user" {
-		t.Fatalf("Current_user_name mismatch: got %q want %q", cfg.Current_user_name, "fixture-user")
+	if cfg.CurrentUserName != "fixture-user" {
+		t.Fatalf("CurrentUserName mismatch: got %q want %q", cfg.CurrentUserName, "fixture-user")
 	}
 }
 
@@ -95,7 +95,7 @@ func TestSetUserUpdatesConfig(t *testing.T) {
 
 	cfg := Config{
 		Db_url:            "postgres://localhost:5432/test",
-		Current_user_name: "before",
+		CurrentUserName: "before",
 	}
 	writeTestConfig(t, homeDir, cfg)
 
@@ -107,8 +107,8 @@ func TestSetUserUpdatesConfig(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Read() error after SetUser: %v", err)
 	}
-	if cfg.Current_user_name != "after" {
-		t.Fatalf("Current_user_name mismatch: got %q want %q", cfg.Current_user_name, "after")
+	if cfg.CurrentUserName != "after" {
+		t.Fatalf("CurrentUserName mismatch: got %q want %q", cfg.CurrentUserName, "after")
 	}
 	if cfg.Db_url != "postgres://localhost:5432/test" {
 		t.Fatalf("Db_url mismatch: got %q want %q", cfg.Db_url, "postgres://localhost:5432/test")

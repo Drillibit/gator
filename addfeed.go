@@ -9,18 +9,9 @@ import (
 	"github.com/google/uuid"
 )
 
-func handlerAddFeed(state *State, cmd command) error {
+func handlerAddFeed(state *State, cmd command, user database.User) error {
 	if len(cmd.arguments) != 2 {
 		return fmt.Errorf("name and url are required")
-	}
-	currentUser := state.config.Current_user_name;
-	if currentUser == "" {
-		return fmt.Errorf("user not set")
-	}
-
-	userId, err := state.db.GetUser(context.Background(), currentUser)
-	if err != nil {
-		return err
 	}
 	
 	name := cmd.arguments[0]
@@ -30,7 +21,7 @@ func handlerAddFeed(state *State, cmd command) error {
 		ID: uuid.New(),
 		Name: name,
 		Url: url,
-		UserID: userId.ID,
+		UserID: user.ID,
 	})
 	if err != nil {
 		return err

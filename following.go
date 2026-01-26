@@ -6,7 +6,7 @@ import (
 )
 
 func handlerFollowing(state *State, cmd command) error {
-	user, err := state.db.GetUser(context.Background(), state.config.Current_user_name)
+	user, err := state.db.GetUser(context.Background(), state.config.CurrentUserName)
 	if err != nil {
 		return err
 	}
