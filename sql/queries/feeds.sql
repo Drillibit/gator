@@ -15,3 +15,7 @@ SELECT * FROM feeds WHERE name = $1;
 
 -- name: GetAllFeeds :many
 SELECT * FROM feeds;
+
+
+-- name: GetFeedByURL :one
+SELECT * FROM feeds WHERE url = $1;

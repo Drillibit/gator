@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"fmt"
+	"time"
 
 	"github.com/drillibit/gatorconfig/internal/database"
 	"github.com/google/uuid"
@@ -34,6 +35,17 @@ func handlerAddFeed(state *State, cmd command) error {
 	if err != nil {
 		return err
 	}
+	if _, err := state.db.CreateFeedFollow(context.Background(), database.CreateFeedFollowParams{
+		ID: uuid.New(),
+		CreatedAt: time.Now().UTC(),
+		UpdatedAt: time.Now().UTC(),
+		UserID: feed.UserID,
+		FeedID: feed.ID,
+	}); err != nil {
+		fmt.Printf("Error following feed: %v\n", err)
+		return err
+	}
+
 	fmt.Printf("Feed created: %+v\n", feed)
 	return nil
 }
