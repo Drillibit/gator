@@ -39,7 +39,7 @@ func TestReadConfig(t *testing.T) {
 	t.Setenv("HOME", homeDir)
 
 	expected := Config{
-		Db_url:            "postgres://localhost:5432/test",
+		Db_url:          "postgres://localhost:5432/test",
 		CurrentUserName: "alice",
 	}
 	writeTestConfig(t, homeDir, expected)
@@ -94,7 +94,7 @@ func TestSetUserUpdatesConfig(t *testing.T) {
 	t.Setenv("HOME", homeDir)
 
 	cfg := Config{
-		Db_url:            "postgres://localhost:5432/test",
+		Db_url:          "postgres://localhost:5432/test",
 		CurrentUserName: "before",
 	}
 	writeTestConfig(t, homeDir, cfg)

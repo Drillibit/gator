@@ -11,7 +11,7 @@ func handlerUsers(state *State, cmd command) error {
 		return err
 	}
 	fmt.Println("All users:")
-	currentUser := state.config.CurrentUserName;
+	currentUser := state.config.CurrentUserName
 	for _, user := range users {
 		if user.Name == currentUser {
 			fmt.Println(user.Name + " (current)")

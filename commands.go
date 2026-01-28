@@ -1,7 +1,7 @@
 package main
 
 type command struct {
-	name string
+	name      string
 	arguments []string
 }
 

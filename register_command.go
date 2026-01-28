@@ -11,7 +11,6 @@ import (
 	"github.com/lib/pq"
 )
 
-
 func handlerRegister(state *State, cmd command) error {
 	if len(cmd.arguments) != 1 {
 		return fmt.Errorf("username is required")
@@ -19,8 +18,8 @@ func handlerRegister(state *State, cmd command) error {
 	username := cmd.arguments[0]
 
 	user, err := state.db.CreateUser(context.Background(), database.CreateUserParams{
-		Name: username,
-		ID: uuid.New(),
+		Name:      username,
+		ID:        uuid.New(),
 		CreatedAt: time.Now().UTC(),
 		UpdatedAt: time.Now().UTC(),
 	})

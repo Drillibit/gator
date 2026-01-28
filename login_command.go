@@ -5,7 +5,6 @@ import (
 	"fmt"
 )
 
-
 func handlerLogin(state *State, cmd command) error {
 	if len(cmd.arguments) != 1 {
 		return fmt.Errorf("username is required")

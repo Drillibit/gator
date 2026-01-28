@@ -9,11 +9,11 @@ import (
 const configFileName = ".gatorconfig.json"
 
 type Config struct {
-	Db_url string `json:"db_url"`
+	Db_url          string `json:"db_url"`
 	CurrentUserName string `json:"CurrentUserName"`
 }
 
-func Read() (Config, error) {	
+func Read() (Config, error) {
 	configPath, err := getConfigFilePath()
 	if err != nil {
 		return Config{}, err
@@ -23,7 +23,7 @@ func Read() (Config, error) {
 		return Config{}, err
 	}
 
-	defer file.Close();
+	defer file.Close()
 
 	decoder := json.NewDecoder(file)
 	cfg := Config{}
