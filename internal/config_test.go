@@ -23,7 +23,7 @@ func writeTestConfig(t *testing.T, homeDir string, cfg Config) {
 func writeFixtureConfig(t *testing.T, homeDir string) {
 	t.Helper()
 
-	fixturePath := filepath.Join("testdata", "gatorconfig.json")
+	fixturePath := filepath.Join("testdata", ".gatorconfig.json")
 	data, err := os.ReadFile(fixturePath)
 	if err != nil {
 		t.Fatalf("read fixture: %v", err)
