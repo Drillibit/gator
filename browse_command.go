@@ -12,7 +12,11 @@ func handlerBrowse(state *State, cmd command, user database.User) error {
 	var postsLimit int32 = 2
 
 	if len(cmd.arguments) > 0 {
-		postsLimit = parseLimit(cmd.arguments[0])
+		if parsedLimit, err := parseLimit(cmd.arguments[0]); err == nil {
+			postsLimit = parsedLimit
+		} else {
+			return fmt.Errorf("invalid limit: %v", err)
+		}
 	}
 
 	posts, err := state.db.GetPostsForUser(context.Background(), database.GetPostsForUserParams{
@@ -34,12 +38,10 @@ func handlerBrowse(state *State, cmd command, user database.User) error {
 	return nil
 }
 
-const defaultLimit int32 = 2
-
-func parseLimit(limit string) int32 {
+func parseLimit(limit string) (int32, error) {
 	limitInt, err := strconv.ParseInt(limit, 10, 32)
 	if err != nil {
-		return defaultLimit
+		return 0, err
 	}
-	return int32(limitInt)
+	return int32(limitInt), nil
 }
